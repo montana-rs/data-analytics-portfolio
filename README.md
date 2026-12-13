@@ -1,0 +1,37 @@
+# Data Analytics Portfolio
+
+Two end-to-end data analytics case studies built in Python, SQL, scikit-learn, Matplotlib, and Power BI. Both focus on testing whether a headline metric hides an operational subgroup effect, validating outputs against source records, and stating the limits of the evidence plainly.
+
+**Author:** Montana Stake ([montanars.com](https://montanars.com) | [LinkedIn](https://www.linkedin.com/in/montana-stake/) | [homelab-docs](https://github.com/montana-rs/homelab-docs) | [local-llm-docs](https://github.com/montana-rs/local-llm-docs))
+
+---
+
+## Case Studies
+
+| # | Project | Stack | Core Question & Finding |
+|---|---|---|---|
+| 01 | **[Miami Storm Events vs. Urban Property Crime (CY 2024)](./01-storm-crime-analysis/)** | SQL, Python (`pandas`, `scipy`, `matplotlib`) | Tested 315,310 Miami Police calls for service against 44 NOAA storm events. All storm days combined showed no significant shift (4.91% vs. 4.86%, p = 0.72), but **tropical-system days rose to 5.68% (p = 0.007)** and **burglary increased +18.7% (p = 0.038, not significant after Bonferroni adjustment)**. |
+| 02 | **[Employee Attrition Modeling & Power BI Dashboard](./02-attrition-ml-powerbi/)** | Python (`pandas`, `scikit-learn`, `GridSearchCV`), Plotly, Power BI | Compared tuned Random Forest and AdaBoost classifiers against a 73% majority-class baseline (84% and 85% accuracy), then audited precision and recall in Power BI by tenure. Models caught **91% to 94% of leavers at 11+ years tenure (100% precision)** while catching only **23% in the 3 to 10 year mid-career band**. |
+
+---
+
+## Highlighted Visuals
+
+### 1. Storm Events vs. Property Crime (315,310 Calls, CY 2024)
+![Miami property crimes per day and percent change by incident type on storm days](./01-storm-crime-analysis/assets/storm_crime_daily_and_change.png)
+
+### 2. Predictive Model Subgroup Audit (Power BI Dashboard)
+Overall held-out test set (441 employees): AdaBoost reaches 0.98 precision / 0.45 recall; Random Forest reaches 0.83 precision / 0.53 recall. Slicing by tenure reveals where the models are reliable versus blind.
+
+| Overall Test Set (n = 441) | 11+ Years Tenure (n = 82) | 3 to 10 Years Tenure (n = 273) |
+|---|---|---|
+| ![Overall Power BI gauges](./02-attrition-ml-powerbi/assets/powerbi_overall_test.png) | ![Tenured Power BI gauges](./02-attrition-ml-powerbi/assets/powerbi_tenured_11plus.png) | ![Mid-career Power BI gauges](./02-attrition-ml-powerbi/assets/powerbi_mid_career_3_to_10.png) |
+
+---
+
+## Practices Across Both Projects
+
+- **Validate data before modeling:** Check date parsing, time zones, duplicate keys, and dictionary-to-data mismatches before running any statistical test or classifier.
+- **Disaggregate headline averages:** In both case studies, the overall number missed the operational story until sliced by severity (tropical systems vs. ordinary storms) or subgroup (tenure and job role).
+- **Avoid over-claiming:** Apply multiple-testing corrections (Bonferroni), hold out untouched test sets during hyperparameter search, and state clearly what the data cannot prove.
+- **No credentials or raw third-party datasets committed:** Both pipelines accept local CSV or SQLite inputs via CLI arguments; no database passwords or proprietary data dumps are stored in this repository.
