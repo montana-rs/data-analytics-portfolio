@@ -6,6 +6,12 @@ Two end-to-end data analytics case studies built in Python, SQL, scikit-learn, M
 
 ---
 
+## Featured Standalone Studies
+
+| Project | Stack | Core Question & Finding |
+|---|---|---|
+| **[Virginia Data Center Load vs. Residential Electric Bills (2015-2027)](https://github.com/montana-rs/virginia-datacenter-grid-economics)** | DuckDB, SQL, Python (`pandas`, `statsmodels` HAC, `matplotlib`), `pytest`, GitHub Actions | Tested 141 months of EIA-861M state data, 11 years of finalized EIA-861 utility filings, FRED CPI/Henry Hub controls, and PJM BRA capacity auctions. Virginia's physical non-residential load surged **+39.9% through 2025 (+45.1% 2026 YTD)**, yet real residential rates stayed flat through 2025 (**NOVEC `-20.1%`**, **Dominion `+0.1%`**, low-DC **Appalachian Power `+24.2%`**; VA-vs-peer DiD `+0.001¢`, `p = 0.997`) before jumping after June 2025 alongside PJM neighbors (`MD +25.1%`, `PA +18.5%`, `VA +8.9%` vs. non-PJM `NC +1.6%`). |
+
 ## Case Studies
 
 | # | Project | Stack | Core Question & Finding |
